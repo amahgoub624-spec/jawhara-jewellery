@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jawhara Jewellery — Gate Mall Branch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ══ TOAST CONTAINER ══ -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- ══ SIDEBAR ══ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-gem"><i class="fas fa-gem"></i></div>
+      <div class="brand-text">
+        <h1>Jawhara</h1>
+        <span>Gate Mall · Jewellery</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" data-section="dashboard">
+        <i class="fas fa-chart-line"></i><span>Dashboard</span>
+      </a>
+      <a href="#" class="nav-item" data-section="daily-sales">
+        <i class="fas fa-coins"></i><span>Daily Sales</span>
+      </a>
+      <a href="#" class="nav-item" data-section="sold-pieces">
+        <i class="fas fa-ring"></i><span>Sold Pieces</span>
+      </a>
+      <a href="#" class="nav-item" data-section="monthly-report">
+        <i class="fas fa-file-invoice-dollar"></i><span>Monthly Report</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <span><i class="fas fa-circle-dot pulse-gold"></i> Live System</span>
+    </div>
+  </aside>
+
+  <!-- ══ MOBILE TOPBAR ══ -->
+  <header class="mobile-topbar">
+    <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+    <div class="mobile-brand"><i class="fas fa-gem"></i><span>Jawhara</span></div>
+  </header>
+
+  <!-- ══ MAIN CONTENT ══ -->
+  <main class="main-content" id="mainContent">
+
+    <!-- DASHBOARD -->
+    <section class="section active" id="section-dashboard">
+      <div class="section-header">
+        <h2><i class="fas fa-chart-line"></i> Dashboard</h2>
+        <p class="section-subtitle">Live overview · Gate Mall Branch</p>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card gold-card">
+          <div class="kpi-icon"><i class="fas fa-coins"></i></div>
+          <div class="kpi-data">
+            <span class="kpi-label">Total Gold Profit</span>
+            <span class="kpi-value" id="kpiGold">— KWD</span>
+          </div>
+        </div>
+        <div class="kpi-card diamond-card">
+          <div class="kpi-icon"><i class="fas fa-gem"></i></div>
+          <div class="kpi-data">
+            <span class="kpi-label">Total Diamond Profit</span>
+            <span class="kpi-value" id="kpiDiamond">— KWD</span>
+          </div>
+        </div>
+        <div class="kpi-card total-card">
+          <div class="kpi-icon"><i class="fas fa-sack-dollar"></i></div>
+          <div class="kpi-data">
+            <span class="kpi-label">Total Profit</span>
+            <span class="kpi-value" id="kpiTotal">— KWD</span>
+          </div>
+        </div>
+        <div class="kpi-card pct-card">
+          <div class="kpi-icon"><i class="fas fa-percent"></i></div>
+          <div class="kpi-data">
+            <span class="kpi-label">Avg Daily %</span>
+            <span class="kpi-value" id="kpiPct">—%</span>
+          </div>
+        </div>
+        <div class="kpi-card pieces-card">
+          <div class="kpi-icon"><i class="fas fa-ring"></i></div>
+          <div class="kpi-data">
+            <span class="kpi-label">Total Pieces</span>
+            <span class="kpi-value" id="kpiPieces">—</span>
+          </div>
+        </div>
+        <div class="kpi-card days-card">
+          <div class="kpi-icon"><i class="fas fa-calendar-check"></i></div>
+          <div class="kpi-data">
+            <span class="kpi-label">Days Recorded</span>
+            <span class="kpi-value" id="kpiDays">—</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card filter-card">
+        <div class="card-header"><h3><i class="fas fa-filter"></i> Filter</h3></div>
+        <div class="filter-row">
+          <div class="form-group">
+            <label>Month</label>
+            <input type="month" id="dashMonth" class="form-input" />
+          </div>
+          <div class="form-group">
+            <label>Search Notes</label>
+            <input type="text" id="dashSearch" class="form-input" placeholder="Search…" />
+          </div>
+          <div class="form-group btn-group-inline">
+            <button class="btn btn-gold" onclick="applyDashboardFilter()"><i class="fas fa-search"></i> Apply</button>
+            <button class="btn btn-outline" onclick="clearDashboardFilter()"><i class="fas fa-times"></i> Clear</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><h3><i class="fas fa-table"></i> Recent Sales</h3></div>
+        <div class="table-wrapper">
+          <table class="luxury-table">
+            <thead>
+              <tr>
+                <th>Date</th><th>Gold $</th><th>Gold %</th><th>Diamond $</th><th>Diamond %</th><th>Total %</th><th>Notes</th>
+              </tr>
+            </thead>
+            <tbody id="dashSalesTbody">
+              <tr><td colspan="7" class="empty-cell"><i class="fas fa-gem"></i> No records</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pagination-bar" id="dashPagination"></div>
+      </div>
+    </section>
+
+    <!-- DAILY SALES -->
+    <section class="section" id="section-daily-sales">
+      <div class="section-header">
+        <h2><i class="fas fa-coins"></i> Daily Sales</h2>
+        <p class="section-subtitle">Target: 418 KWD</p>
+      </div>
+
+      <div class="card form-card">
+        <div class="card-header"><h3 id="salesFormTitle"><i class="fas fa-plus-circle"></i> New Entry</h3></div>
+        <form id="salesForm" onsubmit="submitSalesForm(event)">
+          <input type="hidden" id="salesEditId" />
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="salesDate">Date <span class="required">*</span></label>
+              <input type="date" id="salesDate" class="form-input" required />
+            </div>
+            <div class="form-group">
+              <label for="salesGold">Gold Profit (KWD) <span class="required">*</span></label>
+              <input type="number" id="salesGold" class="form-input" step="0.001" min="0" required oninput="liveCalc()" />
+            </div>
+            <div class="form-group">
+              <label for="salesDiamond">Diamond Profit (KWD) <span class="required">*</span></label>
+              <input type="number" id="salesDiamond" class="form-input" step="0.001" min="0" required oninput="liveCalc()" />
+            </div>
+            <div class="form-group">
+              <label for="salesNotes">Notes</label>
+              <input type="text" id="salesNotes" class="form-input" placeholder="Optional notes…" />
+            </div>
+          </div>
+
+          <div class="calc-preview">
+            <div class="calc-item"><span class="calc-label">Gold %</span><span class="calc-val" id="previewGoldPct">—</span></div>
+            <div class="calc-item"><span class="calc-label">Diamond %</span><span class="calc-val" id="previewDiamondPct">—</span></div>
+            <div class="calc-item highlight"><span class="calc-label">Total Profit</span><span class="calc-val" id="previewTotalProfit">—</span></div>
+            <div class="calc-item highlight"><span class="calc-label">Total %</span><span class="calc-val" id="previewTotalPct">—</span></div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-gold"><i class="fas fa-save"></i> Save</button>
+            <button type="button" class="btn btn-outline" onclick="resetSalesForm()"><i class="fas fa-undo"></i> Reset</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3><i class="fas fa-list"></i> Sales Records</h3>
+          <div class="header-filters">
+            <input type="month" id="salesFilterMonth" class="form-input sm" onchange="filterAndRenderSales()" />
+            <input type="text" id="salesFilterSearch" class="form-input sm" placeholder="Search…" oninput="filterAndRenderSales()" />
+          </div>
+        </div>
+        <div class="table-wrapper">
+          <table class="luxury-table">
+            <thead>
+              <tr>
+                <th>Date</th><th>Gold $</th><th>Gold %</th><th>Diamond $</th><th>Diamond %</th><th>Total $</th><th>Total %</th><th>Notes</th><th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="salesTbody">
+              <tr><td colspan="9" class="empty-cell"><i class="fas fa-gem"></i> No records</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pagination-bar" id="salesPagination"></div>
+      </div>
+    </section>
+
+    <!-- SOLD PIECES -->
+    <section class="section" id="section-sold-pieces">
+      <div class="section-header">
+        <h2><i class="fas fa-ring"></i> Sold Pieces</h2>
+        <p class="section-subtitle">Track items sold</p>
+      </div>
+
+      <div class="card form-card">
+        <div class="card-header"><h3 id="piecesFormTitle"><i class="fas fa-plus-circle"></i> Add Piece</h3></div>
+        <form id="piecesForm" onsubmit="submitPiecesForm(event)">
+          <input type="hidden" id="piecesEditId" />
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="piecesDate">Date <span class="required">*</span></label>
+              <input type="date" id="piecesDate" class="form-input" required />
+            </div>
+            <div class="form-group">
+              <label for="piecesItem">Item <span class="required">*</span></label>
+              <input type="text" id="piecesItem" class="form-input" placeholder="Gold Necklace 18K" required />
+            </div>
+            <div class="form-group">
+              <label for="piecesQty">Qty <span class="required">*</span></label>
+              <input type="number" id="piecesQty" class="form-input" min="1" required />
+            </div>
+            <div class="form-group">
+              <label for="piecesNotes">Notes</label>
+              <input type="text" id="piecesNotes" class="form-input" placeholder="Notes…" />
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-gold"><i class="fas fa-save"></i> Save</button>
+            <button type="button" class="btn btn-outline" onclick="resetPiecesForm()"><i class="fas fa-undo"></i> Reset</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3><i class="fas fa-list"></i> Pieces</h3>
+          <div class="header-filters">
+            <input type="month" id="piecesFilterMonth" class="form-input sm" onchange="filterAndRenderPieces()" />
+            <input type="text" id="piecesFilterSearch" class="form-input sm" placeholder="Search…" oninput="filterAndRenderPieces()" />
+          </div>
+        </div>
+        <div class="table-wrapper">
+          <table class="luxury-table">
+            <thead>
+              <tr><th>Date</th><th>Item</th><th>Qty</th><th>Notes</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="piecesTbody">
+              <tr><td colspan="5" class="empty-cell"><i class="fas fa-ring"></i> No records</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pagination-bar" id="piecesPagination"></div>
+      </div>
+    </section>
+
+    <!-- MONTHLY REPORT -->
+    <section class="section" id="section-monthly-report">
+      <div class="section-header">
+        <h2><i class="fas fa-file-invoice-dollar"></i> Monthly Report</h2>
+        <p class="section-subtitle">Generate profit report</p>
+      </div>
+
+      <div class="card filter-card no-print">
+        <div class="card-header"><h3><i class="fas fa-sliders-h"></i> Report</h3></div>
+        <div class="filter-row">
+          <div class="form-group">
+            <label>Month</label>
+            <input type="month" id="reportMonth" class="form-input" />
+          </div>
+          <div class="form-group btn-group-inline">
+            <button class="btn btn-gold" onclick="generateReport()"><i class="fas fa-chart-bar"></i> Generate</button>
+            <button class="btn btn-outline" onclick="printReport()"><i class="fas fa-print"></i> Print</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="reportOutput" class="report-container hidden"></div>
+    </section>
+
+  </main>
+
+  <div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+
+  <div class="modal-backdrop" id="deleteModal">
+    <div class="modal">
+      <div class="modal-icon"><i class="fas fa-trash-alt"></i></div>
+      <h3>Confirm Delete</h3>
+      <p>Delete this record permanently?</p>
+      <div class="modal-actions">
+        <button class="btn btn-danger" id="confirmDeleteBtn">Delete</button>
+        <button class="btn btn-outline" onclick="closeDeleteModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
